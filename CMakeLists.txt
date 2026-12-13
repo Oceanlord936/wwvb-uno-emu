@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(wwvb_sim C)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_compile_options(-Wall -Wextra -Wpedantic)
+add_compile_options($<$<CONFIG:Debug>:-fsanitize=address,undefined>)
+add_link_options($<$<CONFIG:Debug>:-fsanitize=address,undefined>)
+
+add_executable(wwvb src/main.c)
