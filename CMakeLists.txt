@@ -7,4 +7,4 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 add_compile_options($<$<CONFIG:Debug>:-fsanitize=address,undefined>)
 add_link_options($<$<CONFIG:Debug>:-fsanitize=address,undefined>)
 
-add_executable(wwvb src/main.c)
+add_executable(wwvb src/main.c src/wwvb.c)
