@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <time.h>
+#include <unistd.h>
+#include <stdbool.h>
 
 #include "wwvb.h"
 
@@ -18,23 +20,38 @@ struct tm {
 */
 
 
-// Encodes the reference time (07:30, day 66, 2008) and prints the frame.
+// Prints the current WWVB symbol once per second (laptop stand-in for the transmitter)
+
 int main (void) {
     char frame[61];
+
     
-    time_t now = time(NULL);   
+    while(true){
+        time_t now = time(NULL);   
 
-    struct tm *t = gmtime(&now);  // gmtime() return a pointer 
+        struct tm *t = gmtime(&now);  // gmtime() return a pointer 
 
-    int year = t->tm_year + 1900; // start from 1900
-    int day_of_year = t->tm_yday +  1; // start from 0 so +1 
-    int hour = t->tm_hour;
-    int minute = t->tm_min;
-    int dst = 0 ; 
-    
+        int year = t->tm_year + 1900; // start from 1900
+        int day_of_year = t->tm_yday +  1; // start from 0 so +1 
+        int hour = t->tm_hour;
+        int minute = t->tm_min;
+        int dst = 0 ; 
 
-    wwvb_encode( year,  day_of_year,  hour,  minute,  dst,  frame);
+        int sec = t->tm_sec;
 
-    printf("%s \n" , frame) ; 
+        
+        wwvb_encode( year,  day_of_year,  hour,  minute,  dst,  frame);
+
+           
+
+        printf("%02d:%02d:%02d  %c\n" , hour ,  minute , sec , frame[sec]);
+       
+        sleep(1);
+
+    }
+
+
+
+
     return 0;
 }
