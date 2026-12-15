@@ -5,6 +5,8 @@ signal from Colorado doesn't reach (here: Canada).
 
 **Result:** Casio MTG-M900 and GW-6900 both synced at full signal (L3). [Test log](docs/watch-tests.md)
 
+![Arduino Uno and DS3231 on a breadboard, the coil antenna, and the two Casio watches](docs/images/setup.png)
+
 ## How it works
 - A C encoder turns UTC time into the 60-second WWVB frame ([format notes](docs/wwvb-format.md)).
 - An Arduino Uno reads a DS3231 RTC; its 1 Hz output starts each second.
