@@ -21,6 +21,27 @@ static int isLeap(int year){
     return 0 ;
 }
 
+int day_of_year(int year, int month, int day) {
+    static const int days_in_month[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    static const int days_in_month_leap[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    
+    int sum = 0 ; 
+    if(isLeap(year)){ 
+        // -1 as for a month only inlcude the ones before it 
+        for(int i = 0 ; i < month -1 ; i ++){
+
+            sum += days_in_month_leap[i]; 
+        }
+    }
+    else {
+        for(int i = 0 ; i < month - 1; i ++){
+
+            sum += days_in_month[i]; 
+        } 
+    }
+    return sum + day ; 
+}
+
 
 void wwvb_encode(int year, int day_of_year, int hour, int minute, int dst, char frame[61]){
     for (int i = 0; i < 60; i++) frame[i] = '0';
