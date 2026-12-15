@@ -19,7 +19,3 @@ int day_of_year(int year, int month, int day);
 
 #endif
 
-// Why it matters: later you might have tx.h that includes wwvb.h, 
-//and main.c that includes both tx.h and wwvb.h. Without the guard, 
-//wwvb.h would be pasted in twice. For prototypes that's harmless, 
-//but for types like struct definitions it's a "redefinition" error.
