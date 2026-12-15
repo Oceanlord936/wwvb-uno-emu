@@ -1,4 +1,4 @@
-# wwvb-sim
+# wwvb-uno-emu
 
 A low-power WWVB transmitter that sets radio-controlled watches where the real 60 kHz
 signal from Colorado doesn't reach (here: Canada).
