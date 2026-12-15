@@ -14,3 +14,5 @@ add_executable(test_wwvb test/test_wwvb.c src/wwvb.c)
 
 target_include_directories(test_wwvb PRIVATE src)
 add_test(NAME wwvb_encoder COMMAND test_wwvb)
+# Tool: asks an NTP server (NRC Canada by default) for the official UTC time.
+add_executable(ntp_time tools/ntp_time.c)
